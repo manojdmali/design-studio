@@ -51,11 +51,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        teal: "hsl(var(--teal))",
-        orange: "hsl(var(--orange))",
-        purple: "hsl(var(--purple))",
-        "soft-teal": "hsl(var(--soft-teal))",
-        "soft-orange": "hsl(var(--soft-orange))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

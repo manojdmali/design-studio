@@ -37,30 +37,30 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-accent text-accent-foreground py-12 md:py-16">
+    <footer className="bg-sidebar text-sidebar-foreground py-16 md:py-24 border-t border-border">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
           {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Decode Minds" className="w-12 h-12" />
+          <div className="lg:col-span-2 space-y-6">
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="Decode Minds" className="w-14 h-14" />
               <div>
-                <h3 className="font-serif text-xl font-bold text-accent-foreground">Decode Minds</h3>
-                <p className="text-sm text-accent-foreground/70">Revealing your true potential</p>
+                <h3 className="font-serif text-2xl font-bold text-sidebar-foreground">Decode Minds</h3>
+                <p className="text-sm text-muted-foreground">Revealing your true potential</p>
               </div>
             </div>
-            <p className="text-accent-foreground/70 text-sm max-w-xs mb-6">
-              Expert clinical psychology and career guidance for students 
-              and individuals at every stage of life.
+            <p className="text-muted-foreground leading-relaxed max-w-sm">
+              Expert clinical psychology and career guidance for students
+              and individuals at every stage of life. Transform confusion into clarity.
             </p>
-            
+
             {/* Social Links */}
-            <div className="flex gap-3">
+            <div className="flex gap-4 pt-4">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
-                  className="w-10 h-10 rounded-full bg-accent-foreground/10 hover:bg-primary hover:text-primary-foreground flex items-center justify-center transition-colors"
+                  className="w-10 h-10 rounded-full bg-sidebar-accent hover:bg-primary hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -71,14 +71,14 @@ export function Footer() {
 
           {/* Links */}
           {footerLinks.map((group) => (
-            <div key={group.title}>
-              <h4 className="font-semibold mb-4">{group.title}</h4>
-              <ul className="space-y-2">
+            <div key={group.title} className="space-y-6">
+              <h4 className="font-serif text-lg font-semibold">{group.title}</h4>
+              <ul className="space-y-3">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-accent-foreground/70 hover:text-primary transition-colors text-sm"
+                      className="text-muted-foreground hover:text-primary transition-colors hover:translate-x-1 inline-block duration-200"
                     >
                       {link.label}
                     </a>
@@ -89,13 +89,13 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-accent-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-accent-foreground/60 text-sm">
-            © 2024 Decode Minds. All rights reserved.
+        <div className="border-t border-sidebar-border pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-muted-foreground text-sm">
+            © {new Date().getFullYear()} Decode Minds. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm text-accent-foreground/60">
-            <a href="#" className="hover:text-primary">Privacy Policy</a>
-            <a href="#" className="hover:text-primary">Terms of Service</a>
+          <div className="flex gap-8 text-sm text-muted-foreground">
+            <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>

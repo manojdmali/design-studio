@@ -1,99 +1,111 @@
-import { ArrowRight, Brain, GraduationCap, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Brain, GraduationCap, Heart, Sparkles, UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const services = [
   {
     icon: Heart,
-    title: "Personal & Clinical Counseling",
-    description: "Anxiety, Relationships, Life Transitions",
-    items: ["Anxiety Management", "Relationship Issues", "Life Transitions"],
-    color: "primary",
+    title: "Personal Counseling",
+    description: "Navigate life's challenges with professional support for anxiety, relationships, and personal growth.",
+    items: ["Anxiety Management", "Relationship Healing", "Emotional Wellness"],
+    color: "text-rose-500",
+    bgColor: "bg-rose-500/10",
+    borderColor: "hover:border-rose-500/20",
     cta: "Heal & Grow",
   },
   {
     icon: GraduationCap,
-    title: "Student & Career Guidance",
-    description: "Science vs. Commerce vs. Arts",
-    items: ["Stream Selection", "Career Planning", "College Guidance"],
-    color: "secondary",
+    title: "Career Guidance",
+    description: "Expert guidance for students making critical stream and career choices using scientific tools.",
+    items: ["Stream Selection", "Career Roadmap", "College Planning"],
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
+    borderColor: "hover:border-blue-500/20",
     cta: "Find Your Path",
   },
   {
     icon: Brain,
-    title: "Holland Codes Aptitude Test",
-    description: "Discover your personality type",
-    items: ["Scientific Assessment", "Detailed Report", "Career Matching"],
-    color: "accent",
-    cta: "Take the Test",
+    title: "Psychometric Testing",
+    description: "In-depth personality and aptitude assessments to discover your true strengths and potential.",
+    items: ["Holland Codes", "IQ/EQ Assessment", "Detailed Reports"],
+    color: "text-purple-500",
+    bgColor: "bg-purple-500/10",
+    borderColor: "hover:border-purple-500/20",
+    cta: "Discover Yourself",
   },
   {
     icon: Sparkles,
-    title: "Exam Anxiety & Performance",
-    description: "Build confidence for exams",
-    items: ["Stress Management", "Study Techniques", "Performance Psychology"],
-    color: "primary",
-    cta: "Build Confidence",
+    title: "Performance Coaching",
+    description: "Overcome exam anxiety and build confidence to perform at your peak when it matters most.",
+    items: ["Exam Confidence", "Focus & Memory", "Stress Management"],
+    color: "text-amber-500",
+    bgColor: "bg-amber-500/10",
+    borderColor: "hover:border-amber-500/20",
+    cta: "Boost Performance",
   },
 ];
 
 export function Services() {
   return (
-    <section id="services" className="py-20 md:py-28 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-            Our Services
+    <section id="services" className="py-24 md:py-32 relative overflow-hidden">
+      <div className="absolute inset-0 bg-muted/30 -skew-y-3 transform origin-top-left scale-[1.2]" />
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center mb-16 md:mb-20 space-y-4">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground">
+            Our Expertise
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Comprehensive psychological and career guidance services tailored to your unique needs
+            Comprehensive psychological and career guidance services tailored to your unique journey.
+            Backed by science, delivered with empathy.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="card-elevated p-6 flex flex-col group animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className={`
+                group bg-card rounded-3xl p-6 md:p-8 
+                border-2 border-transparent transition-all duration-300
+                hover:shadow-elevated hover:bg-card/90
+                flex flex-col
+                ${service.borderColor}
+              `}
+              style={{
+                animation: `fade-in 0.5s ease-out ${index * 0.1}s forwards`,
+                opacity: 0,
+                transform: 'translateY(20px)'
+              }}
             >
-              <div 
-                className={`w-12 h-12 rounded-xl mb-4 flex items-center justify-center ${
-                  service.color === "primary" 
-                    ? "bg-soft-teal" 
-                    : service.color === "secondary"
-                    ? "bg-soft-orange"
-                    : "bg-muted"
-                }`}
+              <div
+                className={`w-14 h-14 rounded-2xl mb-6 flex items-center justify-center transition-transform group-hover:scale-110 duration-300 ${service.bgColor}`}
               >
-                <service.icon 
-                  className={`w-6 h-6 ${
-                    service.color === "primary" 
-                      ? "text-primary" 
-                      : service.color === "secondary"
-                      ? "text-secondary"
-                      : "text-accent"
-                  }`} 
-                />
+                <service.icon className={`w-7 h-7 ${service.color}`} />
               </div>
 
-              <h3 className="font-serif text-xl font-bold mb-2">{service.title}</h3>
-              <p className="text-muted-foreground text-sm mb-4">{service.description}</p>
+              <h3 className="font-serif text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                {service.title}
+              </h3>
 
-              <ul className="space-y-2 mb-6 flex-grow">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow">
+                {service.description}
+              </p>
+
+              <div className="space-y-3 mb-8">
                 {service.items.map((item) => (
-                  <li key={item} className="text-sm text-foreground flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <div key={item} className="flex items-center gap-3 text-sm text-foreground/80">
+                    <UserCheck className="w-4 h-4 text-primary" />
                     {item}
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
-              <Button 
-                variant="outline" 
-                className="rounded-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all"
+              <Button
+                variant="ghost"
+                className={`w-full justify-between group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 rounded-xl ${service.color}`}
               >
                 {service.cta}
-                <ArrowRight className="ml-2 w-4 h-4" />
+                <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
           ))}

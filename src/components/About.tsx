@@ -1,79 +1,73 @@
-import { Award, Brain, Heart, MapPin, Mail, Phone } from "lucide-react";
+import { Award, Brain, Heart, CheckCircle2, ArrowRight } from "lucide-react";
 import counselorImage from "@/assets/counselor-atul.png";
+import { Button } from "@/components/ui/button";
 
 const credentials = [
   {
     icon: Award,
     title: "Certified Clinician",
-    description: "(Not just a coach)",
+    description: "Licensed professional with years of clinical experience.",
   },
   {
     icon: Brain,
-    title: "Neuro-Science Based Approach",
-    description: "Evidence-driven methods",
+    title: "Neuro-Science Based",
+    description: "Using evidence-based techniques for lasting change.",
   },
   {
     icon: Heart,
-    title: "Holistic Life Strategy",
-    description: "Mind, career & wellbeing",
+    title: "Holistic Approach",
+    description: "Integrating mental health with career and life goals.",
   },
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-20 md:py-28">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column - Image & Contact */}
-          <div className="relative">
-            <div className="bg-accent rounded-3xl p-8 md:p-10">
-              <div className="flex flex-col md:flex-row items-center gap-6">
-                <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-primary flex-shrink-0">
-                  <img
-                    src={counselorImage}
-                    alt="Atul - Clinical Psychologist"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="text-center md:text-left text-accent-foreground">
-                  <h3 className="font-serif text-2xl md:text-3xl font-bold mb-1">
-                    Hi, I'm Atul
-                  </h3>
-                  <p className="text-primary font-medium mb-1">
-                    Clinical Psychologist | Career Counselor
-                  </p>
-                  <p className="text-accent-foreground/80 text-sm">
-                    M.A. Clinical Psychology (2021)
-                  </p>
-                </div>
-              </div>
+    <section id="about" className="py-24 md:py-32 bg-secondary/5 relative overflow-hidden">
+      {/* Decorative Circles */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
-              <div className="mt-8 space-y-3 text-accent-foreground">
-                <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-primary" />
-                  <span>+91 98765 43210</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-primary" />
-                  <span>atul@decodeminds.com</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-5 h-5 text-primary" />
-                  <span>Nashik, Maharashtra, India</span>
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+          {/* Left Column - Image */}
+          <div className="relative group">
+            <div className="absolute inset-0 bg-gradient-to-tr from-primary to-accent rounded-[2.5rem] rotate-3 opacity-20 group-hover:rotate-6 transition-transform duration-500" />
+            <div className="relative rounded-[2.5rem] overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl">
+              <img
+                src={counselorImage}
+                alt="Atul - Clinical Psychologist"
+                className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
+              />
+
+              {/* Floating Badge */}
+              <div className="absolute bottom-6 left-6 right-6 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-lg">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg">Atul Bhalerao</h3>
+                    <p className="text-muted-foreground text-sm">M.A. Clinical Psychology</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column - Credentials */}
+          {/* Right Column - Content */}
           <div className="space-y-8">
-            <div>
-              <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-                Why Choose <span className="text-gradient">Decode Minds?</span>
+            <div className="space-y-4">
+              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+                Why Choose <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+                  Decode Minds?
+                </span>
               </h2>
-              <p className="text-muted-foreground text-lg">
-                Professional guidance backed by clinical expertise and a genuine 
-                passion for helping students and individuals discover their true potential.
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                We believe in a scientific yet empathetic approach to mental health and career planning.
+                Our methods are rooted in clinical psychology and modern psychometrics to provide you
+                with actionable insights.
               </p>
             </div>
 
@@ -81,20 +75,24 @@ export function About() {
               {credentials.map((credential, index) => (
                 <div
                   key={credential.title}
-                  className="card-elevated p-5 flex items-start gap-4 animate-fade-in"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  className="flex items-start gap-4 p-4 rounded-xl hover:bg-white/50 dark:hover:bg-white/5 transition-colors duration-300"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-soft-teal flex items-center justify-center flex-shrink-0">
-                    <credential.icon className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
+                    <credential.icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-lg text-accent">
-                      {credential.title}
-                    </h4>
-                    <p className="text-muted-foreground">{credential.description}</p>
+                    <h4 className="font-bold text-lg mb-1">{credential.title}</h4>
+                    <p className="text-muted-foreground text-sm">{credential.description}</p>
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="pt-4">
+              <Button className="btn-primary rounded-full px-8 py-6 text-lg group">
+                Meet Atul
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
             </div>
           </div>
         </div>

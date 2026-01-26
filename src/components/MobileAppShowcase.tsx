@@ -1,68 +1,113 @@
 import { useState } from "react";
-import { 
-  Home, 
-  BarChart3, 
-  Sparkles, 
-  User, 
+import {
+  Home,
+  BarChart3,
+  Sparkles,
+  User,
   Lock,
   ChevronRight,
   CheckCircle2,
   Download,
   Smile,
   Meh,
-  Frown
+  Frown,
+  Smartphone
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/decode-minds-logo.png";
+import { cn } from "@/lib/utils";
 
-type Screen = "login" | "home" | "assessment" | "reports" | "personal";
+type Screen = "home" | "assessment" | "reports" | "personal";
 
 export function MobileAppShowcase() {
   const [activeScreen, setActiveScreen] = useState<Screen>("home");
 
-  return (
-    <section id="app" className="py-20 md:py-28 app-showcase">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-            The Decode Minds App
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Your personal growth companion. Take assessments, track mood, and get guidance - all in one place.
-          </p>
-        </div>
+  const screens = [
+    { id: "home", label: "Dashboard", icon: Home },
+    { id: "assessment", label: "Assessment", icon: Sparkles },
+    { id: "reports", label: "Reports", icon: BarChart3 },
+    { id: "personal", label: "Growth", icon: User },
+  ];
 
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
-          {/* Screen Selection */}
-          <div className="flex lg:flex-col gap-4 flex-wrap justify-center">
-            {[
-              { id: "login" as Screen, label: "Login" },
-              { id: "home" as Screen, label: "Dashboard" },
-              { id: "assessment" as Screen, label: "Assessment" },
-              { id: "reports" as Screen, label: "Reports" },
-              { id: "personal" as Screen, label: "Personal Space" },
-            ].map((screen) => (
-              <button
-                key={screen.id}
-                onClick={() => setActiveScreen(screen.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  activeScreen === screen.id
-                    ? "app-btn-gradient text-primary-foreground"
-                    : "bg-card border border-border hover:border-primary"
-                }`}
-              >
-                {screen.label}
-              </button>
-            ))}
+  return (
+    <section id="app" className="py-24 md:py-32 relative overflow-hidden bg-gradient-to-b from-background to-secondary/20">
+      {/* Background Blobs */}
+      <div className="absolute top-1/4 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -translate-x-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] translate-x-1/3 pointer-events-none" />
+
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-24">
+
+          {/* Left Content */}
+          <div className="flex-1 space-y-8 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
+              <Smartphone className="w-4 h-4" />
+              <span>Available on iOS & Android</span>
+            </div>
+
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+              Your Pocket <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple">
+                Growth Companion
+              </span>
+            </h2>
+
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Take assessments, track your mood, and access personalized guidance anytime, anywhere.
+              The Decode Minds app is designed to be your safe space for growth.
+            </p>
+
+            <div className="flex flex-col gap-4 max-w-sm mx-auto lg:mx-0">
+              {[
+                "Scientific Psychometric Assessments",
+                "Daily Mood & Habit Tracking",
+                "Secure Reports & Analytics",
+                "Personalized Action Plans",
+              ].map((feature, index) => (
+                <div
+                  key={feature}
+                  className="flex items-center gap-4 p-3 rounded-xl bg-card border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 group"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 text-green-600 group-hover:scale-110 transition-transform">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <span className="text-foreground font-medium">{feature}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <Button className="btn-primary rounded-full px-8 py-6 text-lg shadow-button">
+                Download App
+              </Button>
+              <Button variant="outline" className="rounded-full px-8 py-6 text-lg border-2 hover:bg-muted/50">
+                View Demo
+              </Button>
+            </div>
           </div>
 
-          {/* Phone Mockup */}
-          <div className="relative">
-            <div className="w-[280px] md:w-[320px] h-[580px] md:h-[640px] bg-accent rounded-[2.5rem] p-3 shadow-elevated">
-              <div className="w-full h-full bg-background rounded-[2rem] overflow-hidden relative">
-                {/* Screen Content */}
-                <div className="h-full overflow-auto">
-                  {activeScreen === "login" && <LoginScreen />}
+          {/* Right - Interactive Phone Mockup */}
+          <div className="relative flex-1 flex justify-center lg:justify-end">
+            {/* Phone Frame */}
+            <div className="relative w-[300px] h-[600px] bg-gray-900 rounded-[3rem] p-3 shadow-2xl border-[4px] border-gray-800 ring-4 ring-gray-900/50 transform rotate-[-2deg] hover:rotate-0 transition-transform duration-500">
+              {/* Dynamic Island / Notch */}
+              <div className="absolute top-6 left-1/2 -translate-x-1/2 w-28 h-7 bg-black rounded-full z-20" />
+
+              {/* Screen Container */}
+              <div className="w-full h-full bg-background rounded-[2.5rem] overflow-hidden relative flex flex-col">
+
+                {/* Status Bar */}
+                <div className="h-12 w-full bg-background flex items-end justify-between px-6 pb-2 text-[10px] font-medium text-foreground">
+                  <span>9:41</span>
+                  <div className="flex gap-1">
+                    <div className="w-4 h-2.5 bg-foreground rounded-[1px]" />
+                    <div className="w-0.5 h-2.5 bg-foreground/30 rounded-[1px]" />
+                  </div>
+                </div>
+
+                {/* Main Content Area */}
+                <div className="flex-1 overflow-hidden relative p-4 scrollbar-hide">
                   {activeScreen === "home" && <HomeScreen />}
                   {activeScreen === "assessment" && <AssessmentScreen />}
                   {activeScreen === "reports" && <ReportsScreen />}
@@ -70,53 +115,42 @@ export function MobileAppShowcase() {
                 </div>
 
                 {/* Bottom Navigation */}
-                {activeScreen !== "login" && (
-                  <div className="absolute bottom-0 left-0 right-0 bg-background border-t border-border py-2 px-4">
-                    <div className="flex justify-around">
-                      {[
-                        { icon: Home, label: "Home", screen: "home" as Screen },
-                        { icon: BarChart3, label: "Reports", screen: "reports" as Screen },
-                        { icon: Sparkles, label: "Personal", screen: "personal" as Screen },
-                        { icon: User, label: "Profile", screen: "home" as Screen },
-                      ].map((item) => (
-                        <button
-                          key={item.label}
-                          onClick={() => setActiveScreen(item.screen)}
-                          className={`flex flex-col items-center gap-1 p-2 ${
-                            activeScreen === item.screen ? "text-primary" : "text-muted-foreground"
-                          }`}
-                        >
-                          <item.icon className="w-5 h-5" />
-                          <span className="text-[10px]">{item.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <div className="h-20 bg-card border-t border-border flex items-center justify-around px-2 pb-4">
+                  {screens.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => setActiveScreen(item.id as Screen)}
+                      className={cn(
+                        "flex flex-col items-center gap-1 p-2 rounded-xl transition-all duration-300",
+                        activeScreen === item.id
+                          ? "text-primary -translate-y-2"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                      )}
+                    >
+                      <item.icon className={cn("w-6 h-6", activeScreen === item.id && "fill-current")} />
+                      <span className="text-[10px] font-medium">{item.label}</span>
+                    </button>
+                  ))}
+                </div>
+
               </div>
             </div>
-          </div>
 
-          {/* Features List */}
-          <div className="space-y-4 max-w-sm">
-            {[
-              "Take psychometric assessments anytime",
-              "Track your mood and habits daily",
-              "View detailed reports with charts",
-              "Get personalized action plans",
-              "Access counseling session notes",
-            ].map((feature, index) => (
-              <div 
-                key={feature} 
-                className="flex items-center gap-3 animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="w-8 h-8 rounded-full bg-soft-teal flex items-center justify-center flex-shrink-0">
-                  <CheckCircle2 className="w-5 h-5 text-primary" />
+            {/* Floating Elements behind/around phone */}
+            <div className="absolute top-20 -right-8 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-elevated animate-bounce-slow z-30 max-w-[160px] hidden md:block">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-500">
+                  <Heart className="w-4 h-4 fill-current" />
                 </div>
-                <span className="text-foreground">{feature}</span>
+                <div className="text-xs font-bold">Daily Mood</div>
               </div>
-            ))}
+              <div className="flex gap-1 justify-between">
+                <div className="w-6 h-8 bg-rose-100 rounded-lg" />
+                <div className="w-6 h-8 bg-rose-200 rounded-lg" />
+                <div className="w-6 h-8 bg-rose-500 rounded-lg shadow-sm scale-110" />
+                <div className="w-6 h-8 bg-rose-200 rounded-lg" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -124,90 +158,40 @@ export function MobileAppShowcase() {
   );
 }
 
-function LoginScreen() {
-  return (
-    <div className="p-6 flex flex-col items-center justify-center h-full">
-      <img src={logo} alt="Decode Minds" className="w-32 h-32 mb-4" />
-      <h3 className="font-serif text-xl font-bold text-accent mb-1">Decode Minds</h3>
-      <p className="text-xs text-muted-foreground mb-6">Revealing your true potential</p>
-      
-      <div className="w-full space-y-3 mb-4">
-        <input 
-          type="email" 
-          placeholder="Email" 
-          className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm"
-        />
-        <input 
-          type="password" 
-          placeholder="Password" 
-          className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm"
-        />
-      </div>
-
-      <Button className="app-btn-gradient rounded-full w-full py-5 mb-3">Log In</Button>
-      <button className="text-primary text-sm mb-6">Forgot Password?</button>
-      
-      <p className="text-sm text-muted-foreground">
-        Don't have an account? <button className="text-primary font-medium">Sign Up</button>
-      </p>
-    </div>
-  );
-}
-
 function HomeScreen() {
   return (
-    <div className="p-4 pb-20">
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-2">
-          <img src={logo} alt="" className="w-8 h-8" />
+    <div className="space-y-6 animate-fade-in">
+      <div className="flex items-center justify-between">
+        <div>
+          <h3 className="font-bold text-lg">Hello, Priya! 👋</h3>
+          <p className="text-xs text-muted-foreground">Ready for your growth?</p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-medium">Hello, Priya!</span>
-          <div className="w-8 h-8 rounded-full bg-secondary" />
+        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-purple p-0.5">
+          <div className="w-full h-full rounded-full bg-background flex items-center justify-center">
+            <User className="w-5 h-5 text-primary" />
+          </div>
         </div>
       </div>
 
-      <div className="space-y-4">
-        <div className="card-elevated p-4">
-          <h4 className="font-semibold text-sm mb-2">Assigned Tests</h4>
-          <div className="flex justify-between text-xs text-muted-foreground mb-2">
-            <span>Progress</span>
-            <span>0% Complete</span>
-          </div>
-          <div className="w-full h-1 bg-muted rounded-full mb-3">
-            <div className="w-0 h-full bg-primary rounded-full" />
-          </div>
-          <p className="text-sm font-medium mb-3">Holland Codes Assessment</p>
-          <Button className="app-btn-gradient rounded-full w-full text-sm py-2">Start Now</Button>
+      <div className="bg-gradient-to-br from-primary to-purple p-4 rounded-2xl text-white shadow-lg">
+        <h4 className="font-bold text-sm mb-1">Weekly Focus</h4>
+        <p className="text-xs opacity-90 mb-3">Complete your Holland Code assessment.</p>
+        <div className="w-full h-1.5 bg-white/20 rounded-full mb-1">
+          <div className="h-full w-3/4 bg-white rounded-full" />
         </div>
+        <p className="text-[10px] text-right">75% Complete</p>
+      </div>
 
-        <div>
-          <h4 className="font-semibold text-sm mb-3">Free Resources</h4>
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { title: "Basic Stress Check", emoji: "💆" },
-              { title: "Daily Mood Log", emoji: "📊" },
-            ].map((resource) => (
-              <div key={resource.title} className="card-elevated p-3 text-center">
-                <div className="text-2xl mb-2">{resource.emoji}</div>
-                <p className="text-xs font-medium mb-2">{resource.title}</p>
-                <Button size="sm" className="app-btn-teal rounded-full text-xs px-4">Start</Button>
-              </div>
-            ))}
-          </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="bg-card border border-border p-3 rounded-xl shadow-sm">
+          <Smile className="w-6 h-6 text-yellow-500 mb-2" />
+          <p className="font-bold text-xs">Mood Log</p>
+          <p className="text-[10px] text-muted-foreground">Track daily</p>
         </div>
-
-        <div>
-          <h4 className="font-semibold text-sm mb-3">Locked Assessments</h4>
-          <div className="grid grid-cols-2 gap-3">
-            {["Aptitude Test", "Exam Anxiety Scale"].map((test) => (
-              <div key={test} className="card-elevated p-3 text-center opacity-60">
-                <Lock className="w-6 h-6 mx-auto mb-2 text-muted-foreground" />
-                <p className="text-xs font-medium mb-1">{test}</p>
-                <p className="text-[10px] text-muted-foreground">Contact to Unlock</p>
-              </div>
-            ))}
-          </div>
+        <div className="bg-card border border-border p-3 rounded-xl shadow-sm">
+          <BarChart3 className="w-6 h-6 text-blue-500 mb-2" />
+          <p className="font-bold text-xs">Insights</p>
+          <p className="text-[10px] text-muted-foreground">View progress</p>
         </div>
       </div>
     </div>
@@ -216,152 +200,103 @@ function HomeScreen() {
 
 function AssessmentScreen() {
   return (
-    <div className="p-4 pb-20">
-      <div className="flex items-center justify-between mb-6">
-        <button className="p-2 -ml-2">
-          <ChevronRight className="w-5 h-5 rotate-180" />
-        </button>
-        <div className="flex items-center gap-2">
-          <div className="h-1 bg-primary rounded-full w-20" />
-          <span className="text-xs text-muted-foreground">00:10</span>
+    <div className="space-y-6 animate-fade-in">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="h-1 flex-1 bg-muted rounded-full overflow-hidden">
+          <div className="h-full w-1/3 bg-primary" />
+        </div>
+        <span className="text-xs font-medium">Q3/10</span>
+      </div>
+
+      <div className="bg-card border border-border p-5 rounded-2xl shadow-sm">
+        <p className="font-serif text-lg font-medium leading-relaxed mb-6">
+          "I feel energized when I'm solving complex problems."
+        </p>
+
+        <div className="space-y-2">
+          {["Strongly Agree", "Agree", "Neutral", "Disagree"].map((opt, i) => (
+            <button
+              key={opt}
+              className={cn(
+                "w-full py-3 rounded-xl text-xs font-medium border transition-colors",
+                i === 0 ? "bg-primary text-primary-foreground border-primary" : "bg-transparent border-border hover:bg-muted"
+              )}
+            >
+              {opt}
+            </button>
+          ))}
         </div>
       </div>
-
-      <h3 className="font-serif text-xl font-bold text-accent mb-8 leading-relaxed">
-        I often feel overwhelmed by making decisions about my future.
-      </h3>
-
-      <div className="space-y-3">
-        {[
-          { label: "Strongly Agree", color: "bg-primary text-primary-foreground" },
-          { label: "Agree", color: "bg-primary/80 text-primary-foreground" },
-          { label: "Neutral", color: "bg-muted text-accent" },
-          { label: "Disagree", color: "bg-secondary/80 text-secondary-foreground" },
-          { label: "Strongly Disagree", color: "bg-secondary text-secondary-foreground" },
-        ].map((option) => (
-          <button
-            key={option.label}
-            className={`w-full py-3 rounded-full ${option.color} font-medium text-sm transition-transform hover:scale-[1.02]`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-
-      <Button className="app-btn-teal rounded-full w-full mt-6">
-        Next <ChevronRight className="w-4 h-4 ml-1" />
-      </Button>
     </div>
   );
 }
 
 function ReportsScreen() {
   return (
-    <div className="p-4 pb-20">
-      <h3 className="font-serif text-lg font-bold text-accent mb-4">My Reports</h3>
-      
-      <div className="space-y-3 mb-6">
-        {[
-          { title: "Holland Codes Assessment", date: "10/02/24" },
-          { title: "Aptitude Test", date: "05/01/24" },
-        ].map((report) => (
-          <div key={report.title} className="card-elevated p-4 flex items-center justify-between">
-            <div>
-              <p className="font-medium text-sm">{report.title}</p>
-              <p className="text-xs text-muted-foreground">Completed on {report.date}</p>
+    <div className="space-y-5 animate-fade-in">
+      <h3 className="font-bold text-lg">Your Reports</h3>
+
+      <div className="aspect-video bg-muted/50 rounded-xl relative overflow-hidden flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block p-4 rounded-full bg-background shadow-sm mb-2">
+            <div className="flex gap-1 items-end h-8">
+              <div className="w-2 h-4 bg-primary rounded-t-sm" />
+              <div className="w-2 h-6 bg-purple rounded-t-sm" />
+              <div className="w-2 h-3 bg-blue-400 rounded-t-sm" />
             </div>
-            <ChevronRight className="w-5 h-5 text-muted-foreground" />
+          </div>
+          <p className="text-xs font-medium">Interest Profile</p>
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        {[
+          { name: "Holland Code", date: "Oct 24", score: "Artistic" },
+          { name: "Aptitude", date: "Sep 12", score: "High Logic" },
+        ].map(report => (
+          <div key={report.name} className="flex items-center justify-between p-3 bg-card border border-border rounded-xl">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                <Download className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-bold">{report.name}</p>
+                <p className="text-[10px] text-muted-foreground">{report.date}</p>
+              </div>
+            </div>
+            <span className="text-[10px] font-medium px-2 py-1 bg-muted rounded-md">{report.score}</span>
           </div>
         ))}
       </div>
-
-      {/* Radar Chart Placeholder */}
-      <div className="card-elevated p-4 mb-4">
-        <div className="flex justify-between items-center mb-4">
-          <ChevronRight className="w-5 h-5 rotate-180" />
-          <Download className="w-5 h-5" />
-        </div>
-        <div className="aspect-square max-w-[200px] mx-auto relative">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-full h-full rounded-full border-2 border-muted" />
-            <div className="absolute w-3/4 h-3/4 rounded-full border-2 border-muted" />
-            <div className="absolute w-1/2 h-1/2 rounded-full border-2 border-muted" />
-            <div 
-              className="absolute w-3/4 h-3/4" 
-              style={{
-                background: "rgba(42, 157, 143, 0.2)",
-                clipPath: "polygon(50% 10%, 90% 35%, 80% 80%, 20% 80%, 10% 35%)",
-              }}
-            />
-          </div>
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 text-xs font-medium">Artistic</div>
-          <div className="absolute top-1/4 right-0 text-xs font-medium">Artistic</div>
-          <div className="absolute bottom-1/4 right-0 text-xs font-medium">Conventional</div>
-          <div className="absolute bottom-1/4 left-0 text-xs font-medium">Conventional</div>
-          <div className="absolute top-1/4 left-0 text-xs font-medium">Mons</div>
-        </div>
-      </div>
-
-      <div className="card-elevated p-4">
-        <h4 className="font-semibold mb-2">Summary</h4>
-        <p className="text-xs text-muted-foreground mb-4">
-          Your results indicate a strong inclination towards artistic and creative fields...
-        </p>
-        <Button className="app-btn-teal rounded-full w-full">Download PDF</Button>
-      </div>
     </div>
-  );
+  )
 }
 
 function PersonalScreen() {
   return (
-    <div className="p-4 pb-20">
-      <h3 className="font-serif text-lg font-bold text-accent mb-4">Personal Space</h3>
+    <div className="space-y-5 animate-fade-in">
+      <h3 className="font-bold text-lg">My Growth</h3>
 
-      <div className="card-elevated p-4 mb-4">
-        <h4 className="font-semibold text-sm mb-3">My Growth Plan</h4>
-        <p className="text-xs text-muted-foreground mb-3">My Action Plan (Set by Atul)</p>
+      <div className="bg-card border border-border p-4 rounded-2xl shadow-sm">
+        <div className="flex items-center gap-2 mb-3">
+          <CheckCircle2 className="w-5 h-5 text-green-500" />
+          <h4 className="font-bold text-sm">Action Plan</h4>
+        </div>
         <div className="space-y-2">
           {[
-            { label: "Research 3 Design Colleges", checked: true },
-            { label: "Practice \"4-7-8 Breathing\"", checked: false },
-            { label: "Practice \"4-7-8 Breathing\"", checked: false },
-          ].map((item, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <div className={`w-5 h-5 rounded border ${item.checked ? "bg-primary border-primary" : "border-border"} flex items-center justify-center`}>
-                {item.checked && <CheckCircle2 className="w-4 h-4 text-primary-foreground" />}
+            { text: "Read about Design careers", done: true },
+            { text: "Practice mindfulness (5m)", done: false },
+            { text: "Journal thoughts", done: false },
+          ].map((task, i) => (
+            <div key={i} className="flex items-center gap-3 p-2 hover:bg-muted/50 rounded-lg transition-colors">
+              <div className={cn("w-4 h-4 rounded border flex items-center justify-center", task.done ? "bg-green-500 border-green-500" : "border-muted-foreground")}>
+                {task.done && <CheckCircle2 className="w-3 h-3 text-white" />}
               </div>
-              <span className="text-sm">{item.label}</span>
+              <span className={cn("text-xs", task.done && "line-through text-muted-foreground")}>{task.text}</span>
             </div>
           ))}
         </div>
       </div>
-
-      <div className="card-elevated p-4 mb-4">
-        <h4 className="font-semibold text-sm mb-3">Mood & Habit Tracker</h4>
-        <div className="grid grid-cols-6 gap-2 text-center text-xs">
-          {["Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
-            <div key={day} className="text-muted-foreground">{day}</div>
-          ))}
-          {[16, 17, 18, 19, 20, 21].map((date) => (
-            <div key={date} className="text-muted-foreground">{date}</div>
-          ))}
-          {[Smile, Smile, Smile, Smile, Smile, Smile].map((Icon, i) => (
-            <Icon key={`m1-${i}`} className="w-6 h-6 mx-auto text-primary" />
-          ))}
-          {[Frown, Frown, Meh, Meh, Meh, Meh].map((Icon, i) => (
-            <Icon key={`m2-${i}`} className={`w-6 h-6 mx-auto ${Icon === Frown ? "text-destructive" : "text-secondary"}`} />
-          ))}
-        </div>
-      </div>
-
-      <div className="card-elevated p-4">
-        <h4 className="font-semibold text-sm mb-2">Session Notes</h4>
-        <p className="text-xs text-muted-foreground">
-          Summary: My last counseling session focused on managing exam stress 
-          and developing better study habits...
-        </p>
-      </div>
     </div>
-  );
+  )
 }
