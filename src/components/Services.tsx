@@ -1,104 +1,72 @@
-import { ArrowRight, Brain, GraduationCap, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Brain, GraduationCap, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const services = [
-  {
-    icon: Heart,
-    title: "Personal & Clinical Counseling",
-    description: "Anxiety, Relationships, Life Transitions",
-    items: ["Anxiety Management", "Relationship Issues", "Life Transitions"],
-    color: "primary",
-    cta: "Heal & Grow",
-  },
-  {
-    icon: GraduationCap,
-    title: "Student & Career Guidance",
-    description: "Science vs. Commerce vs. Arts",
-    items: ["Stream Selection", "Career Planning", "College Guidance"],
-    color: "secondary",
-    cta: "Find Your Path",
-  },
-  {
-    icon: Brain,
-    title: "Holland Codes Aptitude Test",
-    description: "Discover your personality type",
-    items: ["Scientific Assessment", "Detailed Report", "Career Matching"],
-    color: "accent",
-    cta: "Take the Test",
-  },
-  {
-    icon: Sparkles,
-    title: "Exam Anxiety & Performance",
-    description: "Build confidence for exams",
-    items: ["Stress Management", "Study Techniques", "Performance Psychology"],
-    color: "primary",
-    cta: "Build Confidence",
-  },
-];
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export function Services() {
-  return (
-    <section id="services" className="py-20 md:py-28 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-            Our Services
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Comprehensive psychological and career guidance services tailored to your unique needs
-          </p>
-        </div>
+    const { t } = useTranslation();
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, index) => (
-            <div
-              key={service.title}
-              className="card-elevated p-6 flex flex-col group animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div 
-                className={`w-12 h-12 rounded-xl mb-4 flex items-center justify-center ${
-                  service.color === "primary" 
-                    ? "bg-soft-teal" 
-                    : service.color === "secondary"
-                    ? "bg-soft-orange"
-                    : "bg-muted"
-                }`}
-              >
-                <service.icon 
-                  className={`w-6 h-6 ${
-                    service.color === "primary" 
-                      ? "text-primary" 
-                      : service.color === "secondary"
-                      ? "text-secondary"
-                      : "text-accent"
-                  }`} 
-                />
-              </div>
+    const services = [
+        {
+            icon: GraduationCap,
+            title: t("services.careerTitle"),
+            description: t("services.careerDesc"),
+            color: "primary",
+            cta: t("services.findPath"),
+        },
+        {
+            icon: Heart,
+            title: t("services.mentalTitle"),
+            description: t("services.mentalDesc"),
+            color: "accent",
+            cta: t("services.healGrow"),
+        },
+        {
+            icon: Brain,
+            title: t("services.parentingTitle"),
+            description: t("services.parentingDesc"),
+            color: "primary",
+            cta: t("services.nurtureGrowth"),
+        },
+    ];
 
-              <h3 className="font-serif text-xl font-bold mb-2">{service.title}</h3>
-              <p className="text-muted-foreground text-sm mb-4">{service.description}</p>
+    return (
+        <section id="services" className="py-16 bg-white">
+            <div className="container mx-auto px-4">
+                <div className="text-center mb-12">
+                    <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-4">
+                        {t("services.title")}
+                    </h2>
+                    <p className="text-muted-foreground max-w-2xl mx-auto">
+                        {t("services.subtitle")}
+                    </p>
+                </div>
 
-              <ul className="space-y-2 mb-6 flex-grow">
-                {service.items.map((item) => (
-                  <li key={item} className="text-sm text-foreground flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {services.map((service, index) => (
+                        <div
+                            key={service.title}
+                            className="bg-white rounded-2xl p-5 sm:p-6 border border-border/50 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center group"
+                        >
+                            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-colors ${service.color === "primary" ? "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white" :
+                                service.color === "secondary" ? "bg-secondary/10 text-secondary group-hover:bg-secondary group-hover:text-white" :
+                                    "bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white"
+                                }`}>
+                                <service.icon className="w-8 h-8" />
+                            </div>
 
-              <Button 
-                variant="outline" 
-                className="rounded-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all"
-              >
-                {service.cta}
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
+                            <h3 className="font-serif text-lg font-bold mb-2 text-accent">{service.title}</h3>
+                            <p className="text-sm text-muted-foreground mb-6 flex-grow">{service.description}</p>
+
+                            <Link to="/services" className="w-full">
+                                <Button variant="outline" className="w-full rounded-full group-hover:border-primary group-hover:text-primary">
+                                    {service.cta} <ArrowRight className="ml-2 w-4 h-4" />
+                                </Button>
+                            </Link>
+                        </div>
+                    ))}
+                </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 }

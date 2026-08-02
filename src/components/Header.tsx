@@ -1,77 +1,169 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/decode-minds-logo.png";
-
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "About Atul", href: "#about" },
-  { label: "App", href: "#app" },
-];
+import { useTranslation } from "react-i18next";
 
 export function Header() {
+  const { t, i18n } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        mobileMenuOpen &&
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(event.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [mobileMenuOpen]);
+
+  const toggleLanguage = () => {
+    const newLang = i18n.language.startsWith("en") ? "hi" : "en";
+    i18n.changeLanguage(newLang);
+  };
+
+  const navLinks = [
+    { label: t("nav.home", "Home"), href: "/" },
+    { label: t("nav.about", "About"), href: "/about" },
+    { label: t("nav.services", "Services"), href: "/services" },
+    { label: t("nav.careerCounselling", "Career Counselling"), href: "/career-counselling" },
+    { label: t("nav.mentalWellness", "Mental Wellness"), href: "/mental-wellness" },
+    { label: t("nav.parentingGuidance", "Parenting Guidance"), href: "/parenting-guidance" },
+    // { label: t("nav.personalSpace", "Personal Space"), href: "/personal-space" },
+  ];
+
+  const isActive = (href: string) => {
+    if (href === "/" && location.pathname === "/") return true;
+    if (href !== "/" && location.pathname.startsWith(href)) return true;
+    return false;
+  };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4">
+    <header className="fixed top-0 left-0 right-0 z-50 glass shadow-sm h-16 md:h-20 flex items-center transition-all duration-300">
+      <div className="container mx-auto px-4 w-full">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="#home" className="flex items-center gap-2">
-            <img src={logo} alt="Decode Minds" className="h-10 md:h-12 w-auto" />
-            <div className="hidden sm:block">
-              <span className="font-serif text-lg font-bold text-accent">Decode Minds</span>
-              <p className="text-xs text-muted-foreground -mt-1">Revealing your true potential</p>
+          <Link to="/" className="flex items-center gap-2">
+            <img src={logo} alt="Decode Minds" className="h-8 sm:h-10 md:h-12 w-auto" />
+            <div className="flex flex-col">
+              <span className="font-serif text-sm sm:text-lg font-bold text-accent leading-tight">Decode Minds</span>
+              <p className="text-[9px] sm:text-xs text-muted-foreground">Revealing your true potential</p>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                to={link.href}
+                className={`text-sm font-medium transition-colors ${isActive(link.href)
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
+                  }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button className="btn-primary rounded-full px-6">
-              Book Consultation
+          {/* CTA & Language Switcher */}
+          <div className="hidden md:flex items-center gap-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 text-accent hover:text-primary"
+            >
+              <Globe size={18} />
+              <span className="font-bold">{i18n.language.startsWith("en") ? "HI" : "EN"}</span>
             </Button>
+            <Link to="/booking">
+              <Button className="btn-primary rounded-full px-6 whitespace-nowrap">
+                {t("common.bookCall")}
+              </Button>
+            </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile Actions */}
+          <div className="flex items-center gap-2 md:hidden">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 text-accent"
+            >
+              <Globe size={18} />
+              <span className="font-bold">{i18n.language.startsWith("en") ? "HI" : "EN"}</span>
+            </Button>
+            <button
+              ref={buttonRef}
+              className="p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu Overlay */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
-            <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-base font-medium text-foreground hover:text-primary transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
+          <div
+            ref={menuRef}
+            className="absolute top-16 left-0 w-full bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl md:hidden animate-fade-in-up origin-top"
+            style={{ height: 'calc(100vh - 4rem)' }}
+          >
+            <nav className="flex flex-col h-full p-6 gap-6 overflow-y-auto">
+              <div className="flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className={`text-lg font-medium py-2 border-b border-border/40 transition-colors ${isActive(link.href)
+                      ? "text-primary border-primary"
+                      : "text-foreground hover:text-primary"
+                      }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-auto pb-8 space-y-4">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  onClick={() => {
+                    toggleLanguage();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full justify-center gap-2"
                 >
-                  {link.label}
-                </a>
-              ))}
-              <Button className="btn-primary rounded-full w-full mt-2">
-                Book Consultation
-              </Button>
+                  <Globe size={18} />
+                  <span>{i18n.language.startsWith("en") ? "Switch to Hindi" : "Switch to English"}</span>
+                </Button>
+
+                <Link to="/booking" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="btn-primary w-full text-lg py-6 shadow-lg">
+                    {t("common.bookCall")}
+                  </Button>
+                </Link>
+              </div>
             </nav>
           </div>
         )}
